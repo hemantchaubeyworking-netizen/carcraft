@@ -1,0 +1,222 @@
+/* ============================================================
+   CARCRAFT — PREMIUM AUTOMOTIVE DESIGN SYSTEM
+   Palette: Deep Navy + Electric Blue + Cyan + Metallic Silver + White
+   ============================================================ */
+
+:root {
+  /* Core Color Tokens */
+  --bg-primary: #060b16;
+  --bg-secondary: #0a1224;
+  --bg-tertiary: #0e1933;
+  --bg-surface: #101c38;
+  --bg-glass: rgba(10, 18, 36, 0.75);
+  --bg-glass-elevated: rgba(14, 25, 51, 0.88);
+
+  /* Automotive Accent Palette */
+  --accent-blue: #0284c7;
+  --accent-blue-vibrant: #0084ff;
+  --accent-cyan: #00d4ff;
+  --accent-cyan-subtle: #38bdf8;
+  --accent-glow: rgba(0, 212, 255, 0.25);
+  --accent-blue-glow: rgba(2, 132, 199, 0.35);
+
+  /* Metallic Silver & Whites */
+  --metallic-pure: #ffffff;
+  --metallic-silver: #e2e8f0;
+  --metallic-chrome: #cbd5e1;
+  --metallic-muted: #94a3b8;
+  --metallic-dark: #64748b;
+
+  /* Controlled Dark Contrast */
+  --surface-border: rgba(56, 189, 248, 0.15);
+  --surface-border-bright: rgba(56, 189, 248, 0.4);
+  --surface-border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Status Colors */
+  --status-available: #10b981;
+  --status-sold: #ef4444;
+  --status-pending: #f59e0b;
+  --status-info: #0ea5e9;
+
+  /* Typography */
+  --font-display: 'Syncopate', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-primary: 'Outfit', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+  /* Shadows & Glows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.6);
+  --shadow-lg: 0 16px 40px rgba(2, 6, 23, 0.8);
+  --shadow-glow: 0 0 25px rgba(0, 212, 255, 0.22);
+  --shadow-glow-lg: 0 0 50px rgba(0, 132, 255, 0.35);
+}
+
+/* Base Reset & Setup */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--metallic-silver);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  color: var(--metallic-pure);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-font {
+  font-family: var(--font-display);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Premium Automotive Glass Card Utility */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+}
+
+.glass-panel-elevated {
+  background: var(--bg-glass-elevated);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--surface-border-bright);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-radius: 14px;
+}
+
+/* Metallic Chrome Gradients */
+.text-metallic {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-electric {
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #0084ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-cyan {
+  color: var(--accent-cyan);
+}
+
+/* Automotive Action Buttons */
+.btn-electric {
+  background: linear-gradient(135deg, #0284c7 0%, #0084ff 100%);
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 8px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(0, 132, 255, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-electric:hover {
+  background: linear-gradient(135deg, #0084ff 0%, #00d4ff 100%);
+  color: #030712;
+  box-shadow: 0 6px 26px rgba(0, 212, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+.btn-glass {
+  background: rgba(14, 25, 51, 0.7);
+  backdrop-filter: blur(10px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-glass:hover {
+  background: rgba(30, 48, 88, 0.85);
+  border-color: var(--accent-cyan-subtle);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 212, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Pulsing Status Badges */
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-available {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-sold {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Automotive Keyframes */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes lightSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
