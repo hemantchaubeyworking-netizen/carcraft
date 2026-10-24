@@ -18,10 +18,10 @@ function Loader() {
           alignItems: "center",
           gap: "14px",
           color: "#fff",
-          background: "rgba(10, 12, 16, 0.9)",
+          background: "rgba(12, 14, 18, 0.9)",
           padding: "24px 32px",
           borderRadius: "12px",
-          border: "1px solid rgba(239, 68, 68, 0.3)",
+          border: "1px solid rgba(220, 38, 38, 0.3)",
           boxShadow: "0 10px 30px rgba(0,0,0,0.8)",
           fontFamily: "'Segoe UI', sans-serif",
           whiteSpace: "nowrap",
@@ -31,8 +31,8 @@ function Loader() {
           style={{
             width: "36px",
             height: "36px",
-            border: "3px solid rgba(239, 68, 68, 0.2)",
-            borderTop: "3px solid #ef4444",
+            border: "3px solid rgba(220, 38, 38, 0.2)",
+            borderTop: "3px solid #dc2626",
             borderRadius: "50%",
             animation: "spin 0.8s linear infinite",
           }}
@@ -52,13 +52,12 @@ function Loader() {
 }
 
 function Scene3D({ onIntroComplete }) {
-  const [stage, setStage] = useState("driving"); // 'driving' | 'entering' | 'parked'
+  const [stage, setStage] = useState("driving");
   const [carZ, setCarZ] = useState(12);
   const [doorOpen, setDoorOpen] = useState(false);
   const [orbitEnabled, setOrbitEnabled] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
 
-  // Skip Intro Handler
   const handleSkipIntro = () => {
     setCarZ(-13);
     setDoorOpen(true);
@@ -68,7 +67,6 @@ function Scene3D({ onIntroComplete }) {
     if (onIntroComplete) onIntroComplete();
   };
 
-  // Replay Intro Handler
   const handleReplayIntro = () => {
     setCarZ(12);
     setDoorOpen(false);
@@ -77,7 +75,6 @@ function Scene3D({ onIntroComplete }) {
     setIntroFinished(false);
   };
 
-  // Callback when car reaches showroom turntable
   const handleCarArrival = () => {
     setStage("parked");
     setOrbitEnabled(true);
@@ -91,11 +88,11 @@ function Scene3D({ onIntroComplete }) {
         position: "relative",
         width: "100%",
         height: "calc(100vh - 68px)",
-        background: "radial-gradient(circle at center, #101217 0%, #060709 100%)",
+        background: "radial-gradient(circle at center, #12141a 0%, #060709 100%)",
         overflow: "hidden",
       }}
     >
-      {/* Cinematic HUD Overlays */}
+      {/* Top Left Status Pill */}
       <div
         style={{
           position: "absolute",
@@ -110,14 +107,14 @@ function Scene3D({ onIntroComplete }) {
             display: "inline-flex",
             alignItems: "center",
             gap: "8px",
-            background: "rgba(15, 23, 42, 0.75)",
+            background: "rgba(18, 20, 26, 0.85)",
             backdropFilter: "blur(10px)",
-            padding: "6px 14px",
+            padding: "6px 16px",
             borderRadius: "999px",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             fontSize: "12px",
             letterSpacing: "1px",
-            color: "#94a3b8",
+            color: "#d1d5db",
             fontWeight: "600",
             textTransform: "uppercase",
           }}
@@ -127,17 +124,15 @@ function Scene3D({ onIntroComplete }) {
               width: "8px",
               height: "8px",
               borderRadius: "50%",
-              backgroundColor: introFinished ? "#22c55e" : "#ef4444",
-              boxShadow: introFinished
-                ? "0 0 10px #22c55e"
-                : "0 0 10px #ef4444",
+              backgroundColor: introFinished ? "#22c55e" : "#dc2626",
+              boxShadow: introFinished ? "0 0 10px #22c55e" : "0 0 10px #dc2626",
             }}
           />
-          {introFinished ? "Interactive Showroom • 360° Inspection" : "Cinematic 3D Arrival"}
+          {introFinished ? "Digital Showroom • 360° Inspection" : "Showroom Arrival"}
         </div>
       </div>
 
-      {/* Top-Right Action Controls (Skip / Replay) */}
+      {/* Top-Right Controls */}
       <div
         style={{
           position: "absolute",
@@ -152,10 +147,10 @@ function Scene3D({ onIntroComplete }) {
           <button
             onClick={handleSkipIntro}
             style={{
-              background: "rgba(15, 23, 42, 0.8)",
+              background: "rgba(18, 20, 26, 0.85)",
               backdropFilter: "blur(8px)",
               color: "#ffffff",
-              border: "1px solid rgba(239, 68, 68, 0.6)",
+              border: "1px solid rgba(220, 38, 38, 0.6)",
               padding: "9px 20px",
               borderRadius: "8px",
               fontWeight: "600",
@@ -165,15 +160,15 @@ function Scene3D({ onIntroComplete }) {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              boxShadow: "0 4px 15px rgba(239, 68, 68, 0.25)",
+              boxShadow: "0 4px 15px rgba(220, 38, 38, 0.25)",
               transition: "all 0.2s ease",
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.backgroundColor = "#ef4444";
+              e.currentTarget.style.backgroundColor = "#dc2626";
               e.currentTarget.style.transform = "translateY(-1px)";
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.backgroundColor = "rgba(15, 23, 42, 0.8)";
+              e.currentTarget.style.backgroundColor = "rgba(18, 20, 26, 0.85)";
               e.currentTarget.style.transform = "translateY(0)";
             }}
           >
@@ -183,7 +178,7 @@ function Scene3D({ onIntroComplete }) {
           <button
             onClick={handleReplayIntro}
             style={{
-              background: "rgba(15, 23, 42, 0.8)",
+              background: "rgba(18, 20, 26, 0.85)",
               backdropFilter: "blur(8px)",
               color: "#e2e8f0",
               border: "1px solid rgba(148, 163, 184, 0.3)",
@@ -191,15 +186,14 @@ function Scene3D({ onIntroComplete }) {
               borderRadius: "8px",
               fontWeight: "500",
               fontSize: "13px",
-              letterSpacing: "0.5px",
               cursor: "pointer",
               transition: "all 0.2s ease",
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.backgroundColor = "rgba(30, 41, 59, 0.9)";
+              e.currentTarget.style.backgroundColor = "rgba(35, 38, 48, 0.9)";
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.backgroundColor = "rgba(15, 23, 42, 0.8)";
+              e.currentTarget.style.backgroundColor = "rgba(18, 20, 26, 0.85)";
             }}
           >
             ↺ Replay Arrival
@@ -207,7 +201,7 @@ function Scene3D({ onIntroComplete }) {
         )}
       </div>
 
-      {/* Interactive Inspection Bottom Bar (Visible when car is parked) */}
+      {/* Parked Inspection Bottom Bar */}
       {introFinished && (
         <div
           style={{
@@ -216,7 +210,7 @@ function Scene3D({ onIntroComplete }) {
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 10,
-            background: "rgba(10, 14, 22, 0.85)",
+            background: "rgba(14, 16, 22, 0.9)",
             backdropFilter: "blur(12px)",
             padding: "12px 24px",
             borderRadius: "14px",
@@ -229,7 +223,7 @@ function Scene3D({ onIntroComplete }) {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "11px", color: "#ef4444", fontWeight: "700", letterSpacing: "1px" }}>
+            <span style={{ fontSize: "11px", color: "#dc2626", fontWeight: "700", letterSpacing: "1px" }}>
               CARCRAFT PREVIEW
             </span>
             <span style={{ fontSize: "15px", fontWeight: "700" }}>
@@ -245,22 +239,17 @@ function Scene3D({ onIntroComplete }) {
             }}
           />
 
-          <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "12px", color: "#9ca3af" }}>
             🖱️ Drag to rotate 360° &nbsp;•&nbsp; 🔍 Scroll to zoom
           </div>
 
           <a
             href="/vehicles"
+            className="btn-carcraft-red"
             style={{
-              background: "#ef4444",
-              color: "#ffffff",
               padding: "8px 18px",
-              borderRadius: "8px",
-              fontWeight: "600",
               fontSize: "13px",
               textDecoration: "none",
-              boxShadow: "0 4px 14px rgba(239, 68, 68, 0.4)",
-              transition: "transform 0.2s ease",
             }}
           >
             Explore Inventory →
@@ -268,47 +257,41 @@ function Scene3D({ onIntroComplete }) {
         </div>
       )}
 
-      {/* 3D React Three Fiber Canvas */}
+      {/* 3D Canvas */}
       <Canvas
         shadows
         camera={{ position: [8, 4.5, 16], fov: 45 }}
-        gl={{ antialias: true, toneMappingExposure: 1.1 }}
+        gl={{ antialias: true, toneMappingExposure: 1.0 }}
       >
-        {/* Atmospheric Night Scene Fog */}
-        <fog attach="fog" args={["#08090c", 15, 60]} />
+        {/* Deep neutral scene fog */}
+        <fog attach="fog" args={["#08090b", 15, 60]} />
 
-        {/* Studio & Ambient Lighting */}
-        <ambientLight intensity={0.8} color="#e0e7ff" />
+        {/* Clean Neutral Studio Lighting without greenish/cyan tint */}
+        <ambientLight intensity={0.7} color="#ffffff" />
 
-        {/* Directional Sun / Moonlight with Cast Shadows */}
         <directionalLight
           position={[10, 18, 12]}
-          intensity={2.2}
-          color="#f8fafc"
+          intensity={2.0}
+          color="#ffffff"
           castShadow
           shadow-mapSize-width={2048}
           shadow-mapSize-height={2048}
           shadow-camera-near={0.5}
           shadow-camera-far={50}
-          shadow-camera-left={-15}
-          shadow-camera-right={15}
-          shadow-camera-top={15}
-          shadow-camera-bottom={-15}
           shadow-bias={-0.0005}
         />
 
-        {/* Showroom Entrance Spotlight */}
+        {/* Showroom Spotlight */}
         <spotLight
           position={[0, 10, -4]}
           target-position={[0, 0, -4]}
-          color="#ef4444"
-          intensity={12}
+          color="#dc2626"
+          intensity={10}
           angle={0.8}
           penumbra={0.6}
           distance={20}
         />
 
-        {/* Camera Tracking & Orbit Controller */}
         <CameraController
           stage={stage}
           carZ={carZ}
@@ -316,11 +299,9 @@ function Scene3D({ onIntroComplete }) {
         />
 
         <Suspense fallback={<Loader />}>
-          {/* Environment Surroundings */}
           <Road />
           <Showroom doorOpen={doorOpen} />
 
-          {/* Realistic Car Model */}
           <CarModel
             modelPath="/models/car.glb"
             startPosition={[0, 0, carZ]}
@@ -330,7 +311,6 @@ function Scene3D({ onIntroComplete }) {
             onArrival={handleCarArrival}
           />
 
-          {/* Contact Shadows under car & floor */}
           <ContactShadows
             position={[0, 0.02, carZ]}
             opacity={0.85}
