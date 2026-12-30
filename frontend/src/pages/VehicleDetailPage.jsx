@@ -5,8 +5,12 @@ import { orderService } from '../services/orderService';
 import { appointmentService } from '../services/appointmentService';
 import { paymentService } from '../services/paymentService';
 import { useAuth } from '../context/AuthContext';
-import { formatINR } from '../utils/formatters';
-import { getAccurateVehicleImage } from '../data/automotiveAssets';
+import { formatINR, formatINRCompact } from '../utils/formatters';
+import {
+  getAccurateVehicleImage,
+  handleVehicleImageError,
+  FALLBACK_VEHICLE_IMAGE,
+} from '../data/automotiveAssets';
 import { 
   Fuel, 
   Gauge, 
@@ -104,11 +108,7 @@ export default function VehicleDetailPage() {
 
     // First check verified model-specific catalog for this exact vehicle, angle and color
     const accurateImg = getAccurateVehicleImage(vehicle, activeView, selectedColor?.name);
-    if (accurateImg) {
-      return accurateImg;
-    }
-
-    return vehicle.primary_image || 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80';
+    return accurateImg || vehicle.primary_image || FALLBACK_VEHICLE_IMAGE;
   };
 
   // Handle Purchase submission and Razorpay payment flow
@@ -213,22 +213,22 @@ export default function VehicleDetailPage() {
   }
 
   return (
-    <div style={{ backgroundColor: '#030712', color: '#f8fafc', minHeight: '100vh', padding: '30px 24px 80px' }}>
+    <div style={{ backgroundColor: '#0B0B0D', color: '#FAF7F0', minHeight: '100vh', padding: '30px 24px 80px' }}>
       <div style={{ maxWidth: '1320px', margin: '0 auto' }}>
         {/* Breadcrumb Navigation */}
-        <div style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '20px' }}>
-          <Link to="/" style={{ color: '#94a3b8' }}>Home</Link> &nbsp;/&nbsp;
-          <Link to="/vehicles" style={{ color: '#94a3b8' }}>Vehicles</Link> &nbsp;/&nbsp;
-          <span style={{ color: '#38bdf8', fontWeight: '600' }}>{vehicle.brand} {vehicle.model}</span>
+        <div style={{ fontSize: '13px', color: '#B8B2A6', marginBottom: '20px' }}>
+          <Link to="/" style={{ color: '#B8B2A6' }}>Home</Link> &nbsp;/&nbsp;
+          <Link to="/vehicles" style={{ color: '#B8B2A6' }}>Vehicles</Link> &nbsp;/&nbsp;
+          <span style={{ color: '#F5B041', fontWeight: '600' }}>{vehicle.brand} {vehicle.model}</span>
         </div>
 
         <div className="row g-4">
           {/* LEFT COLUMN: 3-VIEW AND COLOR INTERACTION VIEWER */}
           <div className="col-12 col-lg-7">
             <div style={{
-              backgroundColor: '#0a1120',
+              backgroundColor: '#131317',
               borderRadius: '16px',
-              border: '1px solid rgba(56, 189, 248, 0.15)',
+              border: '1px solid rgba(250, 247, 240, 0.14)',
               overflow: 'hidden',
               boxShadow: '0 10px 40px rgba(0, 0, 0, 0.6)',
             }}>
@@ -236,7 +236,7 @@ export default function VehicleDetailPage() {
               <div style={{
                 position: 'relative',
                 height: '420px',
-                backgroundColor: '#040812',
+                backgroundColor: '#0B0B0D',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -245,6 +245,7 @@ export default function VehicleDetailPage() {
                 <img
                   src={getActiveImage()}
                   alt={`${vehicle.brand} ${vehicle.model} ${activeView} view`}
+                  onError={(e) => handleVehicleImageError(e, vehicle, activeView)}
                   style={{
                     width: '100%',
                     height: '100%',
@@ -258,15 +259,16 @@ export default function VehicleDetailPage() {
                   position: 'absolute',
                   top: '16px',
                   left: '16px',
-                  backgroundColor: 'rgba(5, 11, 20, 0.9)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  color: '#ffffff',
+                  backgroundColor: 'rgba(11, 11, 13, 0.86)',
+                  border: '1px solid rgba(245, 176, 65, 0.35)',
+                  color: '#FAF7F0',
                   padding: '5px 12px',
                   borderRadius: '6px',
                   fontSize: '11px',
                   fontWeight: '800',
                   textTransform: 'uppercase',
                   letterSpacing: '1px',
+                  backdropFilter: 'blur(8px)',
                 }}>
                   {activeView} VIEW • {selectedColor?.name || 'Standard'}
                 </div>
@@ -276,8 +278,8 @@ export default function VehicleDetailPage() {
                   position: 'absolute',
                   top: '16px',
                   right: '16px',
-                  backgroundColor: vehicle.stock_status === 'In Stock' ? 'rgba(34, 197, 94, 0.9)' : '#0066ff',
-                  color: '#ffffff',
+                  backgroundColor: vehicle.stock_status === 'In Stock' ? 'rgba(20, 83, 45, 0.92)' : '#D98218',
+                  color: '#FAF7F0',
                   padding: '5px 12px',
                   borderRadius: '6px',
                   fontSize: '11px',
@@ -288,45 +290,72 @@ export default function VehicleDetailPage() {
                 </div>
               </div>
 
-              {/* 3-ANGLE VIEW CONTROLS & COLOR PICKER */}
-              <div style={{ padding: '24px', backgroundColor: '#0f1a2e', borderTop: '1px solid rgba(56, 189, 248, 0.1)' }}>
-                {/* 1. 3-View Switcher Buttons */}
+              {/* 3-ANGLE GALLERY THUMBNAILS & COLOR PICKER */}
+              <div style={{ padding: '22px', backgroundColor: '#17171C', borderTop: '1px solid rgba(250, 247, 240, 0.1)' }}>
+                {/* Clickable Photo Gallery Strip */}
                 <div style={{ marginBottom: '20px' }}>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
-                    Select Camera Angle:
+                  <div style={{ fontSize: '11px', color: '#B8B2A6', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1.2px', marginBottom: '10px' }}>
+                    3-Angle Gallery
                   </div>
-                  <div style={{ display: 'flex', gap: '10px' }}>
-                    {['front', 'side', 'rear'].map((vType) => (
-                      <button
-                        key={vType}
-                        onClick={() => setActiveView(vType)}
-                        style={{
-                          flex: 1,
-                          padding: '10px 16px',
-                          borderRadius: '8px',
-                          border: activeView === vType ? '2px solid #0066ff' : '1px solid rgba(56, 189, 248, 0.2)',
-                          backgroundColor: activeView === vType ? 'rgba(0, 102, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                          color: activeView === vType ? '#38bdf8' : '#94a3b8',
-                          fontWeight: activeView === vType ? '800' : '600',
-                          fontSize: '13px',
-                          textTransform: 'uppercase',
-                          letterSpacing: '1px',
-                          cursor: 'pointer',
-                          transition: 'all 0.2s ease',
-                          boxShadow: activeView === vType ? '0 0 14px rgba(0, 102, 255, 0.4)' : 'none',
-                        }}
-                      >
-                        [ {vType.toUpperCase()} ]
-                      </button>
-                    ))}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+                    {['front', 'side', 'rear'].map((vType) => {
+                      const thumbSrc = getAccurateVehicleImage(vehicle, vType, selectedColor?.name);
+                      const isActive = activeView === vType;
+                      return (
+                        <button
+                          key={vType}
+                          type="button"
+                          onClick={() => setActiveView(vType)}
+                          style={{
+                            position: 'relative',
+                            height: '82px',
+                            padding: 0,
+                            borderRadius: '10px',
+                            overflow: 'hidden',
+                            border: isActive ? '2px solid #F5B041' : '1px solid rgba(250, 247, 240, 0.16)',
+                            backgroundColor: '#0B0B0D',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                            boxShadow: isActive ? '0 0 16px rgba(245, 176, 65, 0.28)' : 'none',
+                          }}
+                        >
+                          <img
+                            src={thumbSrc}
+                            alt={`${vehicle.model} ${vType} angle`}
+                            onError={(e) => handleVehicleImageError(e, vehicle, vType)}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                              opacity: isActive ? 1 : 0.65,
+                            }}
+                          />
+                          <span style={{
+                            position: 'absolute',
+                            bottom: '4px',
+                            left: '6px',
+                            fontSize: '10px',
+                            fontWeight: '800',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.8px',
+                            color: isActive ? '#F5B041' : '#FAF7F0',
+                            backgroundColor: 'rgba(11, 11, 13, 0.78)',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                          }}>
+                            {vType}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
                 {/* 2. Color Switcher */}
                 {vehicle.colors && vehicle.colors.length > 0 && (
                   <div>
-                    <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>
-                      Available Exterior Colors: <span style={{ color: '#38bdf8' }}>{selectedColor?.name}</span>
+                    <div style={{ fontSize: '12px', color: '#B8B2A6', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>
+                      Available Exterior Shades: <span style={{ color: '#F5B041' }}>{selectedColor?.name}</span>
                     </div>
                     <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
                       {vehicle.colors.map((colorObj) => {
@@ -340,8 +369,8 @@ export default function VehicleDetailPage() {
                               height: '36px',
                               borderRadius: '50%',
                               backgroundColor: colorObj.hex_code,
-                              border: isSelected ? '3px solid #38bdf8' : '2px solid rgba(255, 255, 255, 0.3)',
-                              boxShadow: isSelected ? '0 0 16px rgba(0, 102, 255, 0.9)' : 'none',
+                              border: isSelected ? '3px solid #F5B041' : '2px solid rgba(250, 247, 240, 0.3)',
+                              boxShadow: isSelected ? '0 0 16px rgba(245, 176, 65, 0.6)' : 'none',
                               cursor: 'pointer',
                               transform: isSelected ? 'scale(1.15)' : 'scale(1)',
                               transition: 'all 0.2s ease',
@@ -372,30 +401,30 @@ export default function VehicleDetailPage() {
 
             {/* Vehicle Overview / Description */}
             <div style={{
-              backgroundColor: '#0a1120',
+              backgroundColor: '#131317',
               borderRadius: '16px',
-              border: '1px solid rgba(56, 189, 248, 0.15)',
+              border: '1px solid rgba(250, 247, 240, 0.14)',
               padding: '28px',
               marginTop: '28px',
             }}>
-              <h4 style={{ fontSize: '20px', fontWeight: '800', color: '#ffffff', marginBottom: '14px' }}>
-                Vehicle Overview
+              <h4 style={{ fontSize: '20px', fontWeight: '800', color: '#FAF7F0', marginBottom: '14px' }}>
+                Vehicle <span className="editorial-serif" style={{ color: '#F5B041', fontSize: '1.15em' }}>Overview</span>
               </h4>
-              <p style={{ color: '#cbd5e1', lineHeight: 1.7, fontSize: '15px' }}>
+              <p style={{ color: '#D6D1C6', lineHeight: 1.72, fontSize: '15px' }}>
                 {vehicle.description}
               </p>
 
               {/* Key Features Bullet List */}
               {vehicle.features && vehicle.features.length > 0 && (
                 <div style={{ marginTop: '24px' }}>
-                  <h5 style={{ fontSize: '16px', fontWeight: '700', color: '#ffffff', marginBottom: '12px' }}>
-                    Key Features & Inclusions
+                  <h5 style={{ fontSize: '16px', fontWeight: '700', color: '#FAF7F0', marginBottom: '12px' }}>
+                    Key Features &amp; Inclusions
                   </h5>
                   <div className="row g-2">
                     {vehicle.features.map((feat, idx) => (
                       <div key={idx} className="col-12 col-sm-6">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontSize: '14px' }}>
-                          <CheckCircle2 size={16} color="#38bdf8" />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#B8B2A6', fontSize: '14px' }}>
+                          <CheckCircle2 size={16} color="#F5B041" />
                           <span>{feat}</span>
                         </div>
                       </div>
@@ -409,41 +438,46 @@ export default function VehicleDetailPage() {
           {/* RIGHT COLUMN: PRICING, SPECS AND ACTIONS */}
           <div className="col-12 col-lg-5">
             <div style={{
-              backgroundColor: '#0a1120',
+              backgroundColor: '#131317',
               borderRadius: '16px',
-              border: '1px solid rgba(56, 189, 248, 0.15)',
+              border: '1px solid rgba(250, 247, 240, 0.14)',
               padding: '30px',
               position: 'sticky',
               top: '90px',
             }}>
-              <div style={{ fontSize: '13px', color: '#38bdf8', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px' }}>
+              <div style={{ fontSize: '12px', color: '#F5B041', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.4px' }}>
                 {vehicle.brand} • {vehicle.body_type}
               </div>
 
-              <h1 style={{ fontSize: '32px', fontWeight: '900', color: '#ffffff', margin: '6px 0 2px' }}>
+              <h1 style={{ fontSize: '34px', fontWeight: '800', color: '#FAF7F0', margin: '6px 0 2px', letterSpacing: '-0.5px' }}>
                 {vehicle.model}
               </h1>
 
-              <div style={{ fontSize: '15px', color: '#94a3b8', marginBottom: '16px' }}>
+              <div style={{ fontSize: '15px', color: '#B8B2A6', marginBottom: '16px' }}>
                 {vehicle.variant}
               </div>
 
-              {/* Price in INR */}
+              {/* Price in INR (Lakhs / Crores + Exact) */}
               <div style={{
-                backgroundColor: 'rgba(0, 102, 255, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
+                backgroundColor: 'rgba(245, 176, 65, 0.09)',
+                border: '1px solid rgba(245, 176, 65, 0.32)',
                 borderRadius: '12px',
                 padding: '16px 20px',
                 marginBottom: '24px',
               }}>
-                <div style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', fontWeight: '600' }}>
-                  Ex-Showroom Price (INR)
+                <div style={{ fontSize: '11px', color: '#B8B2A6', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '1px' }}>
+                  Ex-Showroom Price (India)
                 </div>
-                <div style={{ fontSize: '32px', fontWeight: '900', color: '#ffffff' }}>
-                  {formatINR(vehicle.price)}
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap', marginTop: '4px' }}>
+                  <div style={{ fontSize: '32px', fontWeight: '900', color: '#FAF7F0', lineHeight: 1.1 }}>
+                    {formatINRCompact(vehicle.price)}
+                  </div>
+                  <div style={{ fontSize: '15px', fontWeight: '600', color: '#F5B041' }}>
+                    ({formatINR(vehicle.price)})
+                  </div>
                 </div>
-                <div style={{ fontSize: '11px', color: '#38bdf8', marginTop: '4px' }}>
-                  ✓ Transparent Pricing • Zero Documentation Surcharge
+                <div style={{ fontSize: '11px', color: '#D6D1C6', marginTop: '6px' }}>
+                  ✓ Transparent INR Pricing • Zero Documentation Surcharge
                 </div>
               </div>
 

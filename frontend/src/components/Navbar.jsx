@@ -30,7 +30,7 @@ export default function Navbar() {
   };
 
   const navLinkStyle = ({ isActive }) => ({
-    color: isActive ? '#38bdf8' : '#d1d5db',
+    color: isActive ? '#F5B041' : '#E7E2D8',
     fontWeight: isActive ? '700' : '500',
     fontSize: '14px',
     padding: '8px 14px',
@@ -40,14 +40,14 @@ export default function Navbar() {
     display: 'flex',
     alignItems: 'center',
     gap: '6px',
-    backgroundColor: isActive ? 'rgba(0, 102, 255, 0.15)' : 'transparent',
-    border: isActive ? '1px solid rgba(56, 189, 248, 0.3)' : '1px solid transparent',
+    backgroundColor: isActive ? 'rgba(245, 176, 65, 0.13)' : 'transparent',
+    border: isActive ? '1px solid rgba(245, 176, 65, 0.34)' : '1px solid transparent',
   });
 
   return (
     <nav style={{
-      backgroundColor: '#050b14',
-      borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
+      backgroundColor: 'rgba(11, 11, 13, 0.94)',
+      borderBottom: '1px solid rgba(250, 247, 240, 0.09)',
       position: 'sticky',
       top: 0,
       zIndex: 1000,
@@ -61,30 +61,43 @@ export default function Navbar() {
         alignItems: 'center',
         justifyContent: 'space-between',
       }}>
-        {/* Brand Logo with Electric Blue styling */}
+        {/* Brand Logo with Warm Indian Editorial styling */}
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{
             width: '38px',
             height: '38px',
             borderRadius: '8px',
-            background: 'linear-gradient(135deg, #0066ff 0%, #0a1936 100%)',
+            background: 'linear-gradient(135deg, #1E1A14 0%, #0B0B0D 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 14px rgba(0, 102, 255, 0.45)',
-            border: '1px solid rgba(56, 189, 248, 0.3)',
+            boxShadow: '0 2px 14px rgba(245, 176, 65, 0.2)',
+            border: '1px solid rgba(245, 176, 65, 0.45)',
           }}>
-            <Car size={20} color="#38bdf8" />
+            <Car size={20} color="#F5B041" />
           </div>
-          <span style={{
-            fontSize: '22px',
-            fontWeight: '900',
-            letterSpacing: '1.2px',
-            color: '#ffffff',
-            textTransform: 'uppercase',
-          }}>
-            CAR<span style={{ color: '#38bdf8' }}>CRAFT</span>
-          </span>
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
+            <span style={{
+              fontSize: '21px',
+              fontWeight: '900',
+              letterSpacing: '1.4px',
+              color: '#FAF7F0',
+              textTransform: 'uppercase',
+            }}>
+              CAR<span style={{ color: '#F5B041' }}>CRAFT</span>
+            </span>
+            <span
+              className="editorial-serif"
+              style={{
+                fontSize: '12px',
+                color: 'rgba(250, 247, 240, 0.62)',
+                letterSpacing: '0.8px',
+                marginTop: '1px',
+              }}
+            >
+              Bharat Edition
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Main Links */}
@@ -111,9 +124,9 @@ export default function Navbar() {
               <button
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 style={{
-                  background: 'rgba(10, 19, 36, 0.8)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
-                  color: '#f3f4f6',
+                  background: 'rgba(19, 19, 23, 0.92)',
+                  border: '1px solid rgba(250, 247, 240, 0.2)',
+                  color: '#FAF7F0',
                   padding: '7px 16px',
                   borderRadius: '8px',
                   cursor: 'pointer',
@@ -129,14 +142,14 @@ export default function Navbar() {
                   width: '24px',
                   height: '24px',
                   borderRadius: '50%',
-                  backgroundColor: isAdmin ? '#0066ff' : '#1e293b',
-                  color: '#ffffff',
+                  backgroundColor: isAdmin ? '#E89B2D' : '#24242C',
+                  color: isAdmin ? '#0B0B0D' : '#FAF7F0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '11px',
                   fontWeight: '700',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
+                  border: '1px solid rgba(245, 176, 65, 0.45)',
                 }}>
                   {(user.first_name?.[0] || user.username?.[0] || 'U').toUpperCase()}
                 </div>
@@ -163,8 +176,8 @@ export default function Navbar() {
                   right: 0,
                   top: '115%',
                   width: '220px',
-                  backgroundColor: '#0a1324',
-                  border: '1px solid rgba(56, 189, 248, 0.2)',
+                  backgroundColor: '#131317',
+                  border: '1px solid rgba(245, 176, 65, 0.25)',
                   borderRadius: '10px',
                   boxShadow: '0 10px 30px rgba(0,0,0,0.8)',
                   padding: '8px 0',
@@ -314,8 +327,8 @@ export default function Navbar() {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="d-lg-none" style={{
-          backgroundColor: '#0a1324',
-          borderTop: '1px solid rgba(56, 189, 248, 0.15)',
+          backgroundColor: '#131317',
+          borderTop: '1px solid rgba(250, 247, 240, 0.1)',
           padding: '16px 24px',
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

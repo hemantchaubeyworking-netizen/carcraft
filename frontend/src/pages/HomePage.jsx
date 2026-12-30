@@ -2,13 +2,16 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { vehicleService } from '../services/vehicleService';
 import { serviceService } from '../services/serviceService';
-import { formatINR } from '../utils/formatters';
-import { 
-  categoryImages, 
-  showroomImages, 
-  getServiceImage, 
+import { formatINR, formatINRCompact } from '../utils/formatters';
+import {
+  categoryImages,
+  showroomImages,
+  getServiceImage,
   partCategoryImages,
-  getAccurateVehicleImage
+  getAccurateVehicleImage,
+  handleVehicleImageError,
+  handleStaticImageError,
+  FALLBACK_VEHICLE_IMAGE,
 } from '../data/automotiveAssets';
 import { 
   Search, 
@@ -80,7 +83,7 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#030712', color: '#f8fafc', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#0B0B0D', color: '#FAF7F0', minHeight: '100vh' }}>
       {/* Fullscreen 3D Showroom Modal */}
       {fullscreenShowroom && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: '#000' }}>
@@ -90,18 +93,20 @@ export default function HomePage() {
 
       {/* Top Dealership Notification Bar */}
       <div style={{
-        backgroundColor: '#050b14',
-        borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
+        backgroundColor: '#0E0E11',
+        borderBottom: '1px solid rgba(250, 247, 240, 0.08)',
         padding: '8px 24px',
         fontSize: '13px',
         display: 'flex',
+        flexWrap: 'wrap',
+        gap: '10px',
         justifyContent: 'space-between',
         alignItems: 'center',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0066ff', boxShadow: '0 0 8px #0066ff' }} />
-          <span style={{ color: '#cbd5e1', fontWeight: '500' }}>
-            CarCraft Certified Showroom • 2026 Fleet Delivered Across India Hubs
+          <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#F5B041', boxShadow: '0 0 8px #F5B041' }} />
+          <span style={{ color: '#E7E2D8', fontWeight: '500' }}>
+            CarCraft <em className="editorial-serif" style={{ color: '#F5B041', fontSize: '15px' }}>Bharat</em> • 2026 Verified Fleet Delivered Across Mumbai, Delhi NCR &amp; Bengaluru
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -109,8 +114,8 @@ export default function HomePage() {
             onClick={() => setFullscreenShowroom(true)}
             style={{
               background: 'transparent',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              color: '#38bdf8',
+              border: '1px solid rgba(245, 176, 65, 0.38)',
+              color: '#F5B041',
               padding: '4px 12px',
               borderRadius: '6px',
               cursor: 'pointer',
@@ -136,8 +141,8 @@ export default function HomePage() {
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
-        borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
-        backgroundColor: '#02040a',
+        borderBottom: '1px solid rgba(250, 247, 240, 0.1)',
+        backgroundColor: '#0B0B0D',
       }}>
         {/* Background Video (Natural, Unaltered Colors) */}
         <div style={{
@@ -171,12 +176,12 @@ export default function HomePage() {
             pointerEvents: 'none',
           }}>
             <div className="carcraft-showroom-badge">
-              <Car size={18} color="#38bdf8" />
-              <span>CAR<span style={{ color: '#38bdf8' }}>CRAFT</span> • SHOWROOM</span>
+              <Car size={18} color="#F5B041" />
+              <span>CAR<span style={{ color: '#F5B041' }}>CRAFT</span> • SHOWROOM</span>
             </div>
           </div>
 
-          {/* Discreet Lower Right Verification Badge */}
+          {/* Discreet Lower Left Verification Badge */}
           <div style={{
             position: 'absolute',
             bottom: '24px',
@@ -188,19 +193,19 @@ export default function HomePage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              backgroundColor: 'rgba(5, 11, 20, 0.88)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
+              backgroundColor: 'rgba(11, 11, 13, 0.85)',
+              border: '1px solid rgba(245, 176, 65, 0.3)',
               borderRadius: '8px',
               padding: '6px 14px',
               fontSize: '11px',
               fontWeight: '700',
               letterSpacing: '1px',
-              color: '#94a3b8',
+              color: '#FAF7F0',
               textTransform: 'uppercase',
               backdropFilter: 'blur(8px)',
             }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#0066ff' }} />
-              CarCraft Flagship Hub • Mumbai
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#F5B041' }} />
+              Flagship Hub • Mumbai, MH
             </div>
           </div>
         </div>
@@ -215,9 +220,9 @@ export default function HomePage() {
           <button
             onClick={toggleSound}
             style={{
-              backgroundColor: 'rgba(10, 19, 36, 0.85)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
-              color: '#ffffff',
+              backgroundColor: 'rgba(11, 11, 13, 0.82)',
+              border: '1px solid rgba(250, 247, 240, 0.24)',
+              color: '#FAF7F0',
               padding: '8px 14px',
               borderRadius: '20px',
               fontSize: '12px',
@@ -230,7 +235,7 @@ export default function HomePage() {
             }}
             title={isMuted ? "Unmute Engine Sound" : "Mute Sound"}
           >
-            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} color="#38bdf8" />}
+            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} color="#F5B041" />}
             <span>{isMuted ? "Engine Muted" : "Engine Audio On"}</span>
           </button>
         </div>
@@ -249,9 +254,9 @@ export default function HomePage() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            backgroundColor: 'rgba(10, 19, 36, 0.9)',
-            border: '1px solid rgba(56, 189, 248, 0.4)',
-            color: '#38bdf8',
+            backgroundColor: 'rgba(11, 11, 13, 0.82)',
+            border: '1px solid rgba(245, 176, 65, 0.42)',
+            color: '#F5B041',
             padding: '7px 20px',
             borderRadius: '999px',
             fontSize: '12px',
@@ -260,34 +265,36 @@ export default function HomePage() {
             textTransform: 'uppercase',
             marginBottom: '22px',
             backdropFilter: 'blur(10px)',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6)',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.55)',
           }}>
-            <Sparkles size={14} color="#38bdf8" /> Certified Digital Automotive Dealership
+            <Sparkles size={14} color="#F5B041" /> Certified Dealership • <span className="editorial-serif" style={{ fontSize: '16px', textTransform: 'none', letterSpacing: '0.2px', color: '#FAF7F0' }}>Bharat Edition</span>
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(36px, 5.5vw, 68px)',
-            fontWeight: '900',
-            letterSpacing: '-1px',
-            lineHeight: 1.12,
+            fontSize: 'clamp(40px, 6vw, 74px)',
+            fontWeight: '800',
+            letterSpacing: '-1.2px',
+            lineHeight: 1.06,
             marginBottom: '18px',
-            color: '#ffffff',
-            textShadow: '0 4px 30px rgba(0, 0, 0, 0.9)',
+            color: '#FAF7F0',
+            textShadow: '0 4px 30px rgba(0, 0, 0, 0.85)',
           }}>
-            PRECISION CRAFTED <br />
-            <span style={{ color: '#38bdf8' }}>INDIAN MOTORING</span>
+            Precision crafted <br />
+            <span className="editorial-serif" style={{ color: '#F5B041', fontSize: 'clamp(46px, 6.8vw, 84px)', fontWeight: 500, letterSpacing: '0px' }}>
+              Indian Motoring
+            </span>
           </h1>
 
           <p style={{
             fontSize: 'clamp(16px, 2vw, 19px)',
-            color: '#e2e8f0',
+            color: '#F3EDE0',
             maxWidth: '720px',
             margin: '0 auto 34px',
-            lineHeight: 1.6,
-            textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)',
+            lineHeight: 1.65,
+            textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)',
           }}>
-            Experience verified new & certified pre-owned vehicles with 3-angle visualizers, 
-            at-home test drive booking, and verified Razorpay instant settlement.
+            Explore verified cars across <em className="editorial-serif" style={{ fontSize: '23px', color: '#FAF7F0' }}>India</em> with transparent ₹ Lakhs &amp; Crores pricing,
+            3-angle visualizers, doorstep test drives, and instant Razorpay reservation.
           </p>
 
           {/* Quick Inventory Search */}
@@ -295,19 +302,19 @@ export default function HomePage() {
             display: 'flex',
             maxWidth: '680px',
             margin: '0 auto 30px',
-            backgroundColor: 'rgba(10, 19, 36, 0.94)',
+            backgroundColor: 'rgba(19, 19, 23, 0.92)',
             borderRadius: '12px',
-            border: '1px solid rgba(56, 189, 248, 0.25)',
+            border: '1px solid rgba(250, 247, 240, 0.22)',
             padding: '6px',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.8)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.7)',
             backdropFilter: 'blur(12px)',
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '14px', color: '#94a3b8' }}>
+            <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '14px', color: '#B8B2A6' }}>
               <Search size={20} />
             </div>
             <input
               type="text"
-              placeholder="Search by brand, model or fuel (e.g. Fortuner, Thar, Harrier, Creta)..."
+              placeholder="Search Fortuner, Thar Roxx, Harrier, Creta, Nexon..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -316,7 +323,7 @@ export default function HomePage() {
                 border: 'none',
                 outline: 'none',
                 padding: '12px 16px',
-                color: '#ffffff',
+                color: '#FAF7F0',
                 fontSize: '15px',
               }}
             />
@@ -342,81 +349,78 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 2. VISUAL AUTOMOTIVE CATEGORIES (HIGH RESOLUTION REAL PHOTOGRAPHY)  */}
+      {/* 2. VISUAL AUTOMOTIVE CATEGORIES (WARM CREAM EDITORIAL BAND)         */}
       {/* =================================================================== */}
-      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '60px 24px 30px' }}>
-        <div style={{ marginBottom: '28px' }}>
-          <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.2px', marginBottom: '4px' }}>
-            Curated Categories
-          </div>
-          <h2 style={{ fontSize: '28px', fontWeight: '800', color: '#ffffff', margin: 0 }}>
-            Browse By Vehicle Class
-          </h2>
-        </div>
-
-        <div className="row g-3">
-          {[
-            { title: 'SUVs & 4x4', query: 'body_type=SUV', count: '6 Models', img: categoryImages.suv, desc: 'Rugged capability, high clearance & luxury 4WD' },
-            { title: 'Luxury Sedans', query: 'body_type=Sedan', count: '3 Models', img: categoryImages.sedan, desc: 'Executive comfort, aerodynamic lines & ride quality' },
-            { title: 'Electric Vehicles', query: 'fuel=Electric', count: '4 Models', img: categoryImages.electric, desc: 'Zero emissions, instantaneous torque & smart range' },
-            { title: 'Strong Hybrids', query: 'fuel=Hybrid', count: '3 Models', img: categoryImages.hybrid, desc: 'Dual powertrain efficiency for long distance touring' },
-          ].map((cat, idx) => (
-            <div key={idx} className="col-12 col-sm-6 col-lg-3">
-              <Link
-                to={`/vehicles?${cat.query}`}
-                style={{
-                  display: 'block',
-                  position: 'relative',
-                  height: '240px',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(56, 189, 248, 0.15)',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s ease',
-                }}
-                className="carcraft-card"
-              >
-                <img
-                  src={cat.img}
-                  alt={cat.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    transition: 'transform 0.4s ease',
-                  }}
-                  onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.05)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1.0)'; }}
-                />
-                <div style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(180deg, rgba(3, 7, 18, 0.15) 0%, rgba(3, 7, 18, 0.85) 85%, #030712 100%)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'flex-end',
-                  padding: '20px',
-                }}>
-                  <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    {cat.count}
-                  </span>
-                  <h4 style={{ fontSize: '19px', fontWeight: '800', color: '#ffffff', margin: '4px 0 2px' }}>
-                    {cat.title}
-                  </h4>
-                  <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.4 }}>
-                    {cat.desc}
-                  </p>
-                </div>
-              </Link>
+      <section className="editorial-cream-band" style={{ padding: '68px 24px' }}>
+        <div style={{ maxWidth: '1320px', margin: '0 auto' }}>
+          <div style={{ marginBottom: '30px' }}>
+            <div className="editorial-kicker-dark" style={{ marginBottom: '6px' }}>
+              Curated Categories
             </div>
-          ))}
+            <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 36px)', fontWeight: '800', color: '#121216', margin: 0, letterSpacing: '-0.5px' }}>
+              Browse by <span className="editorial-serif" style={{ fontSize: '1.15em', color: '#9A5B0A' }}>Vehicle Class</span>
+            </h2>
+          </div>
+
+          <div className="row g-3">
+            {[
+              { title: 'SUVs & 4x4', query: 'body_type=SUV', count: '6 Models', img: categoryImages.suv, desc: 'Rugged capability, high clearance & luxury 4WD' },
+              { title: 'Luxury Sedans', query: 'body_type=Sedan', count: '3 Models', img: categoryImages.sedan, desc: 'Executive comfort, aerodynamic lines & ride quality' },
+              { title: 'Electric Vehicles', query: 'fuel=Electric', count: '4 Models', img: categoryImages.electric, desc: 'Zero emissions, instantaneous torque & smart range' },
+              { title: 'Strong Hybrids', query: 'fuel=Hybrid', count: '3 Models', img: categoryImages.hybrid, desc: 'Dual powertrain efficiency for long distance touring' },
+            ].map((cat, idx) => (
+              <div key={idx} className="col-12 col-sm-6 col-lg-3">
+                <Link
+                  to={`/vehicles?${cat.query}`}
+                  className="car-card-clickable car-card-cream"
+                  style={{
+                    display: 'block',
+                    position: 'relative',
+                    height: '250px',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <img
+                    src={cat.img}
+                    alt={cat.title}
+                    className="car-card-img"
+                    onError={(e) => handleStaticImageError(e, FALLBACK_VEHICLE_IMAGE)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(11, 11, 13, 0.08) 0%, rgba(11, 11, 13, 0.72) 72%, rgba(11, 11, 13, 0.94) 100%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'flex-end',
+                    padding: '20px',
+                  }}>
+                    <span style={{ fontSize: '11px', color: '#F5B041', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.2px' }}>
+                      {cat.count}
+                    </span>
+                    <h4 style={{ fontSize: '20px', fontWeight: '800', color: '#FAF7F0', margin: '4px 0 2px' }}>
+                      {cat.title}
+                    </h4>
+                    <p style={{ fontSize: '12px', color: '#E2DDD2', margin: 0, lineHeight: 1.45 }}>
+                      {cat.desc}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* 3. FEATURED INVENTORY (MODEL-SPECIFIC AUTHENTIC VEHICLE IMAGES)     */}
+      {/* 3. FEATURED INVENTORY (FULLY CLICKABLE CARDS & VERIFIED IMAGES)     */}
       {/* =================================================================== */}
-      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '60px 24px' }}>
+      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '72px 24px' }}>
         <div style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -426,20 +430,20 @@ export default function HomePage() {
           gap: '16px',
         }}>
           <div>
-            <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+            <div className="editorial-kicker" style={{ marginBottom: '6px' }}>
               Hand-Picked Inventory
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0, color: '#ffffff' }}>
-              Featured Vehicles
+            <h2 style={{ fontSize: 'clamp(30px, 3.4vw, 38px)', fontWeight: '800', margin: 0, color: '#FAF7F0', letterSpacing: '-0.5px' }}>
+              Featured <span className="editorial-serif" style={{ fontSize: '1.15em', color: '#F5B041' }}>Automobiles</span>
             </h2>
-            <p style={{ color: '#94a3b8', margin: '6px 0 0', fontSize: '15px' }}>
-              Ready for immediate delivery with full manufacturer warranty and verified titles
+            <p style={{ color: '#B8B2A6', margin: '6px 0 0', fontSize: '15px' }}>
+              Click any car to inspect 3-angle gallery, exterior shades, full specs &amp; ₹ pricing
             </p>
           </div>
           <Link
             to="/vehicles"
             style={{
-              color: '#38bdf8',
+              color: '#F5B041',
               fontWeight: '700',
               fontSize: '14px',
               display: 'flex',
@@ -453,58 +457,64 @@ export default function HomePage() {
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
-            <div className="spinner-border text-primary" role="status" />
-            <p style={{ marginTop: '14px', color: '#94a3b8' }}>Loading featured vehicles...</p>
+            <div className="spinner-border" role="status" style={{ color: '#F5B041' }} />
+            <p style={{ marginTop: '14px', color: '#B8B2A6' }}>Loading featured vehicles...</p>
           </div>
         ) : error ? (
           <div style={{
             textAlign: 'center',
             padding: '40px',
-            backgroundColor: '#0a1120',
-            borderRadius: '12px',
-            border: '1px solid rgba(56, 189, 248, 0.2)',
+            backgroundColor: '#131317',
+            borderRadius: '14px',
+            border: '1px solid rgba(245, 176, 65, 0.25)',
           }}>
-            <p style={{ color: '#38bdf8' }}>{error}</p>
+            <p style={{ color: '#F5B041' }}>{error}</p>
             <Link to="/vehicles" className="btn-carcraft-primary">View Vehicles</Link>
           </div>
         ) : featuredVehicles.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: '#94a3b8' }}>
+          <div style={{ textAlign: 'center', padding: '40px', color: '#B8B2A6' }}>
             No vehicles currently marked as featured.
           </div>
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))',
             gap: '28px',
           }}>
             {featuredVehicles.map((car) => {
               const carImage = getAccurateVehicleImage(car, 'front');
               return (
-                <div
+                <Link
                   key={car.id}
-                  className="carcraft-card"
+                  to={`/vehicles/${car.id}`}
+                  aria-label={`View details for ${car.brand} ${car.model}`}
+                  className="carcraft-card car-card-clickable"
                   style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
                 >
-                  {/* Vehicle Image - Guaranteed to match vehicle model */}
-                  <div style={{ position: 'relative', height: '220px', backgroundColor: '#070d18' }}>
+                  {/* Vehicle Image - Entire image clickable with smooth hover zoom */}
+                  <div style={{ position: 'relative', height: '225px', backgroundColor: '#18181D', overflow: 'hidden' }}>
                     <img
                       src={carImage}
                       alt={`${car.brand} ${car.model}`}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      loading="lazy"
+                      className="car-card-img"
+                      onError={(e) => handleVehicleImageError(e, car, 'front')}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                     <div style={{ position: 'absolute', top: '14px', left: '14px', display: 'flex', gap: '8px' }}>
-                      <span className="badge-blue">
-                        Year: {car.year}
+                      <span className="badge-amber" style={{ backdropFilter: 'blur(8px)', backgroundColor: 'rgba(11, 11, 13, 0.78)' }}>
+                        {car.year}
                       </span>
                       <span style={{
-                        backgroundColor: car.stock_status === 'In Stock' ? 'rgba(34, 197, 94, 0.2)' : 'rgba(234, 179, 8, 0.2)',
-                        color: car.stock_status === 'In Stock' ? '#4ade80' : '#fde047',
-                        border: `1px solid ${car.stock_status === 'In Stock' ? 'rgba(34, 197, 94, 0.4)' : 'rgba(234, 179, 8, 0.4)'}`,
+                        backgroundColor: car.stock_status === 'In Stock' ? 'rgba(20, 83, 45, 0.85)' : 'rgba(120, 53, 15, 0.85)',
+                        color: car.stock_status === 'In Stock' ? '#86efac' : '#fde68a',
+                        border: `1px solid ${car.stock_status === 'In Stock' ? 'rgba(134, 239, 172, 0.35)' : 'rgba(253, 230, 138, 0.35)'}`,
                         padding: '3px 8px',
                         borderRadius: '6px',
                         fontSize: '11px',
                         fontWeight: '700',
                         textTransform: 'uppercase',
+                        backdropFilter: 'blur(8px)',
                       }}>
                         {car.stock_status}
                       </span>
@@ -513,60 +523,65 @@ export default function HomePage() {
 
                   {/* Card Content */}
                   <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <div style={{ fontSize: '13px', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '12px', color: '#B8B2A6', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' }}>
                       {car.brand} • {car.body_type}
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '4px' }}>
-                      <h3 style={{ fontSize: '20px', fontWeight: '800', margin: 0, color: '#ffffff' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginTop: '6px' }}>
+                      <h3 style={{ fontSize: '21px', fontWeight: '800', margin: 0, color: '#FAF7F0' }}>
                         {car.model}
                       </h3>
-                      <div style={{ fontSize: '19px', fontWeight: '900', color: '#38bdf8' }}>
-                        {formatINR(car.price)}
+                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                        <div style={{ fontSize: '19px', fontWeight: '800', color: '#F5B041', lineHeight: 1.1 }}>
+                          {formatINRCompact(car.price)}
+                        </div>
+                        <div style={{ fontSize: '11px', color: '#8A8478', marginTop: '2px' }}>
+                          {formatINR(car.price)}
+                        </div>
                       </div>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>
+                    <div style={{ fontSize: '13px', color: '#B8B2A6', marginTop: '4px' }}>
                       {car.variant}
                     </div>
 
                     <div style={{
                       display: 'flex',
+                      flexWrap: 'wrap',
                       gap: '14px',
                       marginTop: '16px',
                       padding: '12px 0',
-                      borderTop: '1px solid rgba(56, 189, 248, 0.1)',
-                      borderBottom: '1px solid rgba(56, 189, 248, 0.1)',
+                      borderTop: '1px solid rgba(250, 247, 240, 0.08)',
+                      borderBottom: '1px solid rgba(250, 247, 240, 0.08)',
                       fontSize: '13px',
-                      color: '#94a3b8',
+                      color: '#B8B2A6',
                     }}>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <Fuel size={14} color="#38bdf8" /> {car.fuel_type}
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Fuel size={14} color="#F5B041" /> {car.fuel_type}
                       </span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <Gauge size={14} color="#38bdf8" /> {car.transmission}
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Gauge size={14} color="#F5B041" /> {car.transmission}
                       </span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        📅 {car.year}
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Calendar size={14} color="#F5B041" /> {car.year}
                       </span>
                     </div>
 
-                    <div style={{ marginTop: 'auto', paddingTop: '20px' }}>
-                      <Link
-                        to={`/vehicles/${car.id}`}
+                    <div style={{ marginTop: 'auto', paddingTop: '18px' }}>
+                      <div
                         className="btn-carcraft-outline"
                         style={{
                           display: 'block',
                           textAlign: 'center',
-                          fontSize: '14px',
+                          fontSize: '13px',
                           fontWeight: '700',
                         }}
                       >
-                        View 3-Angle Views & Details →
-                      </Link>
+                        View Specs, Gallery &amp; Details →
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -577,55 +592,54 @@ export default function HomePage() {
       {/* 4. THE CARCRAFT FLAGSHIP SHOWROOM EXPERIENCE (REAL PHOTOGRAPHY)     */}
       {/* =================================================================== */}
       <section style={{
-        backgroundColor: '#050b14',
-        borderTop: '1px solid rgba(56, 189, 248, 0.12)',
-        borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
-        padding: '70px 24px',
+        backgroundColor: '#101014',
+        borderTop: '1px solid rgba(250, 247, 240, 0.08)',
+        borderBottom: '1px solid rgba(250, 247, 240, 0.08)',
+        padding: '74px 24px',
       }}>
         <div style={{ maxWidth: '1320px', margin: '0 auto' }}>
           <div className="row align-items-center g-5">
             <div className="col-12 col-lg-6">
-              <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+              <div className="editorial-kicker" style={{ marginBottom: '10px' }}>
                 Dealership Network
               </div>
-              <h2 style={{ fontSize: '36px', fontWeight: '900', color: '#ffffff', lineHeight: 1.2, marginBottom: '20px' }}>
+              <h2 style={{ fontSize: 'clamp(30px, 3.6vw, 40px)', fontWeight: '800', color: '#FAF7F0', lineHeight: 1.16, marginBottom: '20px' }}>
                 Flagship Experience Centers <br />
-                <span style={{ color: '#38bdf8' }}>Across Mumbai, Delhi & Bengaluru</span>
+                <span className="editorial-serif" style={{ color: '#F5B041', fontSize: '1.14em' }}>across Mumbai, Delhi &amp; Bengaluru</span>
               </h2>
-              <p style={{ color: '#94a3b8', fontSize: '15px', lineHeight: 1.7, marginBottom: '24px' }}>
-                CarCraft operates state-of-the-art climate-controlled experience centers where customers 
-                can inspect vehicles in high-definition studio lighting, conduct computerized test-drives, 
-                and receive white-glove delivery directly to their driveway.
+              <p style={{ color: '#B8B2A6', fontSize: '15px', lineHeight: 1.72, marginBottom: '24px' }}>
+                CarCraft operates climate-controlled experience centers where customers inspect vehicles
+                under gallery lighting, schedule doorstep test drives, and receive white-glove delivery anywhere in metro <em className="editorial-serif" style={{ color: '#FAF7F0', fontSize: '18px' }}>India</em>.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '32px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(0, 102, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <CheckCircle2 size={16} color="#38bdf8" />
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(245, 176, 65, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <CheckCircle2 size={16} color="#F5B041" />
                   </div>
-                  <span style={{ color: '#f3f4f6', fontSize: '14px', fontWeight: '600' }}>
-                    150-Point Technical Certification & Title Guarantee on every vehicle
+                  <span style={{ color: '#FAF7F0', fontSize: '14px', fontWeight: '600' }}>
+                    150-Point Technical Certification &amp; Title Guarantee on every vehicle
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(0, 102, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <CheckCircle2 size={16} color="#38bdf8" />
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(245, 176, 65, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <CheckCircle2 size={16} color="#F5B041" />
                   </div>
-                  <span style={{ color: '#f3f4f6', fontSize: '14px', fontWeight: '600' }}>
+                  <span style={{ color: '#FAF7F0', fontSize: '14px', fontWeight: '600' }}>
                     At-home doorstep test drives with verified vehicle executive
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(0, 102, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <CheckCircle2 size={16} color="#38bdf8" />
+                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(245, 176, 65, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <CheckCircle2 size={16} color="#F5B041" />
                   </div>
-                  <span style={{ color: '#f3f4f6', fontSize: '14px', fontWeight: '600' }}>
+                  <span style={{ color: '#FAF7F0', fontSize: '14px', fontWeight: '600' }}>
                     Instant online Razorpay reservation with 100% money-back guarantee
                   </span>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '16px' }}>
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                 <Link to="/about" className="btn-carcraft-primary" style={{ padding: '12px 28px' }}>
                   Explore Our Centers →
                 </Link>
@@ -641,13 +655,14 @@ export default function HomePage() {
                 <div style={{
                   borderRadius: '16px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(56, 189, 248, 0.2)',
-                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)',
+                  border: '1px solid rgba(250, 247, 240, 0.16)',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7)',
                   height: '380px',
                 }}>
                   <img
                     src={showroomImages.flagshipFloor}
                     alt="CarCraft Flagship Showroom"
+                    onError={(e) => handleStaticImageError(e, showroomImages.fallback)}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
@@ -660,16 +675,17 @@ export default function HomePage() {
                   width: '240px',
                   borderRadius: '12px',
                   overflow: 'hidden',
-                  border: '2px solid #0066ff',
-                  boxShadow: '0 12px 30px rgba(0, 0, 0, 0.9)',
+                  border: '2px solid #F5B041',
+                  boxShadow: '0 12px 30px rgba(0, 0, 0, 0.85)',
                 }} className="d-none d-sm-block">
                   <img
                     src={showroomImages.serviceBay}
                     alt="High-Tech Service Bay"
+                    onError={(e) => handleStaticImageError(e, showroomImages.fallback)}
                     style={{ width: '100%', height: '140px', objectFit: 'cover' }}
                   />
-                  <div style={{ backgroundColor: '#0a1120', padding: '8px 12px', fontSize: '11px', fontWeight: '700', color: '#fff' }}>
-                    🔧 OEM Certified Workshop
+                  <div style={{ backgroundColor: '#131317', padding: '8px 12px', fontSize: '11px', fontWeight: '700', color: '#FAF7F0' }}>
+                    OEM Certified Workshop
                   </div>
                 </div>
               </div>
@@ -691,17 +707,17 @@ export default function HomePage() {
           gap: '16px',
         }}>
           <div>
-            <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+            <div className="editorial-kicker" style={{ marginBottom: '6px' }}>
               Certified Workshop
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0, color: '#ffffff' }}>
-              Professional Automotive Services
+            <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0, color: '#FAF7F0' }}>
+              Professional <span className="editorial-serif" style={{ fontSize: '1.15em', color: '#F5B041' }}>Service Care</span>
             </h2>
-            <p style={{ color: '#94a3b8', margin: '6px 0 0', fontSize: '15px' }}>
+            <p style={{ color: '#B8B2A6', margin: '6px 0 0', fontSize: '15px' }}>
               Book periodic maintenance and repairs online with immediate Razorpay payment
             </p>
           </div>
-          <Link to="/services" style={{ color: '#38bdf8', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <Link to="/services" style={{ color: '#F5B041', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
             All Services ({services.length}+) <ArrowRight size={16} />
           </Link>
         </div>
@@ -717,33 +733,34 @@ export default function HomePage() {
                     <img
                       src={photoUrl}
                       alt={srv.name}
+                      onError={(e) => handleStaticImageError(e, '/images/services/periodic_maintenance.jpg')}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <div style={{
                       position: 'absolute',
                       top: '12px',
                       right: '12px',
-                      backgroundColor: 'rgba(10, 17, 32, 0.85)',
-                      color: '#ffffff',
-                      border: '1px solid rgba(56, 189, 248, 0.25)',
+                      backgroundColor: 'rgba(11, 11, 13, 0.85)',
+                      color: '#FAF7F0',
+                      border: '1px solid rgba(245, 176, 65, 0.3)',
                       padding: '4px 10px',
                       borderRadius: '6px',
                       fontSize: '11px',
                       fontWeight: '700',
                     }}>
-                      ⏱ {srv.duration || '2 Hours'}
+                      {srv.duration || '2 Hours'}
                     </div>
                   </div>
 
                   <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <h5 style={{ fontSize: '18px', fontWeight: '800', color: '#ffffff', marginBottom: '8px' }}>
+                    <h5 style={{ fontSize: '18px', fontWeight: '800', color: '#FAF7F0', marginBottom: '8px' }}>
                       {srv.name}
                     </h5>
-                    <p style={{ color: '#94a3b8', fontSize: '13px', lineHeight: 1.5, flex: 1 }}>
+                    <p style={{ color: '#B8B2A6', fontSize: '13px', lineHeight: 1.5, flex: 1 }}>
                       {srv.description?.slice(0, 100)}...
                     </p>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(56, 189, 248, 0.1)' }}>
-                      <div style={{ fontSize: '18px', fontWeight: '900', color: '#38bdf8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(250, 247, 240, 0.08)' }}>
+                      <div style={{ fontSize: '18px', fontWeight: '900', color: '#F5B041' }}>
                         {formatINR(srv.price)}
                       </div>
                       <Link to="/services" className="btn-carcraft-outline" style={{ padding: '7px 16px', fontSize: '12px', fontWeight: '700' }}>
@@ -759,12 +776,12 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 6. GENUINE OEM PARTS & ACCESSORIES TEASER (REAL PRODUCT IMAGERY)    */}
+      {/* 6. GENUINE OEM PARTS & ACCESSORIES TEASER (LOCAL VERIFIED IMAGERY)  */}
       {/* =================================================================== */}
       <section style={{
-        backgroundColor: '#050b14',
-        borderTop: '1px solid rgba(56, 189, 248, 0.12)',
-        borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
+        backgroundColor: '#101014',
+        borderTop: '1px solid rgba(250, 247, 240, 0.08)',
+        borderBottom: '1px solid rgba(250, 247, 240, 0.08)',
         padding: '70px 24px',
       }}>
         <div style={{ maxWidth: '1320px', margin: '0 auto' }}>
@@ -777,17 +794,17 @@ export default function HomePage() {
             gap: '16px',
           }}>
             <div>
-              <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+              <div className="editorial-kicker" style={{ marginBottom: '6px' }}>
                 Direct OEM Sourcing
               </div>
-              <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0, color: '#ffffff' }}>
-                Certified Parts & Performance Spares
+              <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0, color: '#FAF7F0' }}>
+                Certified Parts &amp; <span className="editorial-serif" style={{ fontSize: '1.15em', color: '#F5B041' }}>Spares</span>
               </h2>
-              <p style={{ color: '#94a3b8', margin: '6px 0 0', fontSize: '15px' }}>
+              <p style={{ color: '#B8B2A6', margin: '6px 0 0', fontSize: '15px' }}>
                 Factory-original brake pads, filters, spark plugs, batteries, and accessories
               </p>
             </div>
-            <Link to="/parts" style={{ color: '#38bdf8', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <Link to="/parts" style={{ color: '#F5B041', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
               Explore Parts Catalogue <ArrowRight size={16} />
             </Link>
           </div>
@@ -795,30 +812,36 @@ export default function HomePage() {
           <div className="row g-4">
             {[
               { name: 'Ceramic Brake Pads', cat: 'Brakes', img: partCategoryImages.Brakes, price: '₹2,500' },
-              { name: 'High-Flow Air Filter', cat: 'Engine', img: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80', price: '₹1,200' },
-              { name: 'LED Headlight Kit', cat: 'Electrical', img: 'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80', price: '₹2,800' },
-              { name: '7D Diamond Floor Mats', cat: 'Accessories', img: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80', price: '₹1,500' },
+              { name: 'High-Flow Air Filter', cat: 'Engine', img: '/images/parts/air_filter.jpg', price: '₹1,200' },
+              { name: 'LED Headlight Kit', cat: 'Electrical', img: '/images/parts/headlight.jpg', price: '₹2,800' },
+              { name: '7D Diamond Floor Mats', cat: 'Accessories', img: '/images/parts/floor_mat.jpg', price: '₹1,500' },
             ].map((part, idx) => (
               <div key={idx} className="col-12 col-sm-6 col-lg-3">
-                <div className="carcraft-card h-100" style={{ overflow: 'hidden' }}>
-                  <div style={{ height: '170px', position: 'relative' }}>
-                    <img src={part.img} alt={part.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    <span style={{ position: 'absolute', top: '12px', left: '12px' }} className="badge-blue">
+                <Link to="/parts" className="carcraft-card car-card-clickable h-100 d-block" style={{ overflow: 'hidden' }}>
+                  <div style={{ height: '170px', position: 'relative', overflow: 'hidden' }}>
+                    <img
+                      src={part.img}
+                      alt={part.name}
+                      className="car-card-img"
+                      onError={(e) => handleStaticImageError(e, partCategoryImages.default)}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    <span style={{ position: 'absolute', top: '12px', left: '12px', backdropFilter: 'blur(8px)', backgroundColor: 'rgba(11, 11, 13, 0.78)' }} className="badge-amber">
                       {part.cat}
                     </span>
                   </div>
                   <div style={{ padding: '18px' }}>
-                    <h5 style={{ fontSize: '16px', fontWeight: '800', color: '#fff', marginBottom: '6px' }}>
+                    <h5 style={{ fontSize: '16px', fontWeight: '800', color: '#FAF7F0', marginBottom: '6px' }}>
                       {part.name}
                     </h5>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px' }}>
-                      <span style={{ color: '#38bdf8', fontWeight: '800', fontSize: '16px' }}>{part.price}</span>
-                      <Link to="/parts" className="btn-carcraft-outline" style={{ padding: '6px 14px', fontSize: '12px' }}>
+                      <span style={{ color: '#F5B041', fontWeight: '800', fontSize: '16px' }}>{part.price}</span>
+                      <span className="btn-carcraft-outline" style={{ padding: '6px 14px', fontSize: '12px' }}>
                         View Part
-                      </Link>
+                      </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               </div>
             ))}
           </div>
@@ -828,15 +851,15 @@ export default function HomePage() {
       {/* =================================================================== */}
       {/* 7. TRUST & QUALITY CERTIFICATION STANDARDS                          */}
       {/* =================================================================== */}
-      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '70px 24px' }}>
+      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '74px 24px' }}>
         <div style={{ textAlign: 'center', maxWidth: '650px', margin: '0 auto 50px' }}>
-          <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+          <div className="editorial-kicker" style={{ marginBottom: '8px' }}>
             The CarCraft Standard
           </div>
-          <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#ffffff' }}>
-            Engineered For Total Confidence
+          <h2 style={{ fontSize: '34px', fontWeight: '800', color: '#FAF7F0' }}>
+            Engineered for <span className="editorial-serif" style={{ fontSize: '1.15em', color: '#F5B041' }}>Total Confidence</span>
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '15px' }}>
+          <p style={{ color: '#B8B2A6', fontSize: '15px' }}>
             Every vehicle, service package, and spare part follows rigorous multi-tier certification.
           </p>
         </div>
@@ -848,20 +871,20 @@ export default function HomePage() {
                 width: '46px',
                 height: '46px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(0, 102, 255, 0.15)',
+                backgroundColor: 'rgba(245, 176, 65, 0.14)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '18px',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                border: '1px solid rgba(245, 176, 65, 0.3)',
               }}>
-                <ShieldCheck size={26} color="#38bdf8" />
+                <ShieldCheck size={26} color="#F5B041" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#ffffff' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#FAF7F0' }}>
                 150-Point Quality Inspection
               </h4>
-              <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.6 }}>
-                Complete mechanical, electrical, structural, and roadworthiness verification 
+              <p style={{ color: '#B8B2A6', fontSize: '14px', lineHeight: 1.6 }}>
+                Complete mechanical, electrical, structural, and roadworthiness verification
                 performed by certified master technicians.
               </p>
             </div>
@@ -873,21 +896,21 @@ export default function HomePage() {
                 width: '46px',
                 height: '46px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(0, 102, 255, 0.15)',
+                backgroundColor: 'rgba(245, 176, 65, 0.14)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '18px',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                border: '1px solid rgba(245, 176, 65, 0.3)',
               }}>
-                <Award size={26} color="#38bdf8" />
+                <Award size={26} color="#F5B041" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#ffffff' }}>
-                Transparent INR Pricing
+              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#FAF7F0' }}>
+                Transparent ₹ INR Pricing
               </h4>
-              <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.6 }}>
-                No hidden documentation charges or forced dealer markups. 
-                Every quote includes all taxes and transparent on-road breakdown.
+              <p style={{ color: '#B8B2A6', fontSize: '14px', lineHeight: 1.6 }}>
+                No hidden documentation charges or forced dealer markups.
+                Every quote displays clear ₹ Lakhs / Crores and on-road breakdown.
               </p>
             </div>
           </div>
@@ -898,20 +921,20 @@ export default function HomePage() {
                 width: '46px',
                 height: '46px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(0, 102, 255, 0.15)',
+                backgroundColor: 'rgba(245, 176, 65, 0.14)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '18px',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                border: '1px solid rgba(245, 176, 65, 0.3)',
               }}>
-                <Calendar size={26} color="#38bdf8" />
+                <Calendar size={26} color="#F5B041" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#ffffff' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '700', color: '#FAF7F0' }}>
                 At-Home Test Drives
               </h4>
-              <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.6 }}>
-                Experience your chosen car in your own neighborhood. 
+              <p style={{ color: '#B8B2A6', fontSize: '14px', lineHeight: 1.6 }}>
+                Experience your chosen car in your own neighbourhood across major Indian cities.
                 Book online in 30 seconds with immediate confirmation.
               </p>
             </div>

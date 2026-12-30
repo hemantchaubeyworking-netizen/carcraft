@@ -426,17 +426,69 @@ export const vehicleCatalog = {
   }
 };
 
+export const FALLBACK_VEHICLE_IMAGE = '/images/vehicles/fortuner/front.jpg';
+
+function findCatalogEntry(vehicle) {
+  if (!vehicle) return null;
+
+  // Match by exact catalog ID
+  if (vehicleCatalog[vehicle.id]) {
+    const byId = vehicleCatalog[vehicle.id];
+    // Ensure model matches loosely if ID was reused by DB
+    if (!vehicle.model || vehicle.model.toLowerCase().includes(byId.model.toLowerCase()) || byId.model.toLowerCase().includes(vehicle.model.toLowerCase())) {
+      return byId;
+    }
+  }
+
+  // Match by model name (resilient to DB ordering / ID shifts)
+  if (vehicle.model) {
+    const vModel = vehicle.model.toLowerCase().trim();
+    for (const item of Object.values(vehicleCatalog)) {
+      const iModel = item.model.toLowerCase();
+      if (vModel.includes(iModel) || iModel.includes(vModel)) {
+        return item;
+      }
+    }
+  }
+
+  return null;
+}
+
 /**
- * Resolves the accurate vehicle image based on backend vehicle data or catalog.
+ * Resolves the accurate, guaranteed-working vehicle image.
  * Priority:
- * 1. Backend/API images matching the requested color or angle
- * 2. Exact catalog mapping by ID or model name
- * 3. Exact vehicle primary image
+ * 1. Verified local catalog assets in /public/images/vehicles/ (matching color & angle)
+ * 2. Backend/API images matching requested color, angle, or primary
+ * 3. Safe local fallback image so cards never render broken/blank boxes
  */
 export function getAccurateVehicleImage(vehicle, angle = 'front', colorName = null) {
-  if (!vehicle) return '';
+  if (!vehicle) return FALLBACK_VEHICLE_IMAGE;
 
-  // 1. If backend vehicle has explicit images array, check if matching angle / color exists
+  const entry = findCatalogEntry(vehicle);
+
+  // 1. Prefer verified local showroom photography for exact model/color/angle
+  if (entry) {
+    if (colorName && entry.colors) {
+      const exactKey = Object.keys(entry.colors).find(
+        (k) => k.toLowerCase() === colorName.toLowerCase()
+      );
+      if (exactKey) {
+        const colorViews = entry.colors[exactKey];
+        if (colorViews[angle]) return colorViews[angle];
+        if (colorViews.front) return colorViews.front;
+      }
+    }
+
+    if (entry.views && entry.views[angle]) {
+      return entry.views[angle];
+    }
+
+    if (entry.primary_image) {
+      return entry.primary_image;
+    }
+  }
+
+  // 2. Fallback to backend/API images (e.g. newly added custom admin vehicles)
   if (vehicle.images && vehicle.images.length > 0) {
     if (colorName) {
       const colImg = vehicle.images.find(
@@ -462,40 +514,32 @@ export function getAccurateVehicleImage(vehicle, angle = 'front', colorName = nu
     }
   }
 
-  // 2. Look up in catalog by ID or by model name
-  let entry = vehicleCatalog[vehicle.id];
-  if (!entry && vehicle.model) {
-    const vModel = vehicle.model.toLowerCase();
-    for (const item of Object.values(vehicleCatalog)) {
-      const iModel = item.model.toLowerCase();
-      if (vModel.includes(iModel) || iModel.includes(vModel)) {
-        entry = item;
-        break;
-      }
-    }
-  }
-
-  // 3. If color variant is specified in catalog
-  if (entry && colorName && entry.colors && entry.colors[colorName]) {
-    const colorViews = entry.colors[colorName];
-    if (colorViews[angle]) return colorViews[angle];
-    if (colorViews.front) return colorViews.front;
-  }
-
-  // 4. Exact model perspective angle (front, side, rear)
-  if (entry && entry.views && entry.views[angle]) {
-    return entry.views[angle];
-  }
-
-  // 5. Fallback to entry primary
-  if (entry && entry.primary_image) {
-    return entry.primary_image;
-  }
-
-  // 6. Fallback to backend vehicle primary_image
+  // 3. Backend primary_image
   if (vehicle.primary_image) {
     return vehicle.primary_image;
   }
 
-  return '/images/vehicles/fortuner/front.jpg';
+  // 4. Guaranteed local fallback
+  return FALLBACK_VEHICLE_IMAGE;
+}
+
+/**
+ * Safe onError handler for vehicle <img> tags (prevents infinite error loops).
+ */
+export function handleVehicleImageError(event, vehicle = null, angle = 'front') {
+  const img = event.currentTarget;
+  if (!img) return;
+  if (img.dataset.fallbackStage === 'final') return;
+
+  const entry = findCatalogEntry(vehicle);
+  const catalogSrc = entry ? (entry.views?.[angle] || entry.primary_image) : null;
+
+  if (!img.dataset.fallbackStage && catalogSrc && img.getAttribute('src') !== catalogSrc) {
+    img.dataset.fallbackStage = 'catalog';
+    img.src = catalogSrc;
+    return;
+  }
+
+  img.dataset.fallbackStage = 'final';
+  img.src = FALLBACK_VEHICLE_IMAGE;
 }

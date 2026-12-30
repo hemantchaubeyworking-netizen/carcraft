@@ -1,31 +1,38 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 :root {
-  /* Deep Black, Dark Navy & Electric Blue Automotive Theme */
-  --cc-bg: #030712;
-  --cc-bg-darker: #02040a;
-  --cc-surface: #0a1120;
-  --cc-surface-2: #0f1a2e;
-  --cc-surface-3: #16243d;
-  --cc-border: rgba(56, 189, 248, 0.12);
-  --cc-border-hover: rgba(0, 102, 255, 0.5);
-  
-  /* Electric Blue & Cyan Accents */
-  --cc-blue: #0066ff;
-  --cc-blue-bright: #38bdf8;
-  --cc-blue-dark: #004ecc;
-  --cc-accent: #0066ff;
-  --cc-cyan: #38bdf8;
-  
-  /* Text */
-  --cc-text-main: #f8fafc;
-  --cc-text-muted: #94a3b8;
-  --cc-text-dim: #64748b;
+  /* Modern Indian Editorial Theme: Deep Charcoal + Warm Cream + Saffron Amber */
+  --cc-bg: #0B0B0D;
+  --cc-bg-darker: #070709;
+  --cc-surface: #131317;
+  --cc-surface-2: #1B1B21;
+  --cc-surface-3: #24242C;
+  --cc-cream: #FAF7F0;
+  --cc-cream-soft: #EFEAE0;
+  --cc-ink: #121216;
+  --cc-border: rgba(250, 247, 240, 0.11);
+  --cc-border-hover: rgba(245, 176, 65, 0.55);
 
-  /* Aliases to smoothly adapt existing styling without breaking */
-  --cc-red: #0066ff;
-  --cc-red-bright: #38bdf8;
-  --cc-red-dark: #004ecc;
+  /* Saffron / Warm Amber Accents */
+  --cc-amber: #F5B041;
+  --cc-amber-bright: #FFD54F;
+  --cc-saffron: #E89B2D;
+  --cc-saffron-deep: #C47112;
+
+  /* Text */
+  --cc-text-main: #FAF7F0;
+  --cc-text-muted: #B8B2A6;
+  --cc-text-dim: #8A8478;
+
+  /* Legacy aliases harmonized to warm editorial palette */
+  --cc-blue: #E89B2D;
+  --cc-blue-bright: #F5B041;
+  --cc-blue-dark: #C47112;
+  --cc-accent: #E89B2D;
+  --cc-cyan: #F5B041;
+  --cc-red: #E89B2D;
+  --cc-red-bright: #F5B041;
+  --cc-red-dark: #C47112;
 }
 
 * {
@@ -37,14 +44,72 @@ body {
   padding: 0;
   background-color: var(--cc-bg);
   color: var(--cc-text-main);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Editorial Italic Serif Accent Typography */
+.editorial-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cc-amber);
+}
+
+.editorial-kicker::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background-color: var(--cc-amber);
+  display: inline-block;
+}
+
+.editorial-kicker-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #9A5B0A;
+}
+
+.editorial-kicker-dark::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background-color: #9A5B0A;
+  display: inline-block;
+}
+
+/* Warm Off-White / Cream Editorial Band */
+.editorial-cream-band {
+  background-color: var(--cc-cream);
+  color: var(--cc-ink);
+  border-top: 1px solid rgba(18, 18, 22, 0.08);
+  border-bottom: 1px solid rgba(18, 18, 22, 0.08);
 }
 
 /* Custom Scrollbars */
@@ -53,96 +118,132 @@ a {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #0B0B0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #16243d;
+  background: #2A2A32;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--cc-blue);
+  background: var(--cc-saffron);
 }
 
-/* Common luxury automotive cards */
+/* Luxury Editorial Cards */
 .carcraft-card {
   background-color: var(--cc-surface);
   border: 1px solid var(--cc-border);
-  border-radius: 12px;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 14px;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .carcraft-card:hover {
   transform: translateY(-4px);
   border-color: var(--cc-border-hover);
-  box-shadow: 0 12px 32px rgba(0, 102, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 176, 65, 0.12);
+}
+
+/* Fully Clickable Vehicle Card with Image Zoom */
+.car-card-clickable {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.car-card-clickable .car-card-img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.car-card-clickable:hover .car-card-img,
+.car-card-clickable:focus-visible .car-card-img {
+  transform: scale(1.06);
+}
+
+.car-card-clickable:focus-visible {
+  outline: 2px solid var(--cc-amber);
+  outline-offset: 2px;
+}
+
+.car-card-cream {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(18, 18, 22, 0.1);
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.car-card-cream:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 113, 18, 0.45);
+  box-shadow: 0 16px 34px rgba(18, 18, 22, 0.08);
 }
 
 .badge-blue,
+.badge-amber,
 .badge-red {
-  background-color: rgba(0, 102, 255, 0.15) !important;
-  color: #38bdf8 !important;
-  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  background-color: rgba(232, 155, 45, 0.16) !important;
+  color: #F5B041 !important;
+  border: 1px solid rgba(245, 176, 65, 0.38) !important;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .btn-carcraft-primary,
 .btn-carcraft-red {
-  background: linear-gradient(135deg, #0066ff 0%, #004ecc 100%) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #F5B041 0%, #D98218 100%) !important;
+  color: #0B0B0D !important;
   border: none !important;
-  font-weight: 700;
+  font-weight: 800;
   border-radius: 8px;
   padding: 10px 22px;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.35) !important;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 20px rgba(232, 155, 45, 0.28) !important;
 }
 
 .btn-carcraft-primary:hover,
 .btn-carcraft-red:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #0066ff 100%) !important;
-  box-shadow: 0 6px 22px rgba(0, 102, 255, 0.55) !important;
+  background: linear-gradient(135deg, #FFD54F 0%, #E89B2D 100%) !important;
+  color: #0B0B0D !important;
+  box-shadow: 0 8px 26px rgba(245, 176, 65, 0.42) !important;
   transform: translateY(-1px);
 }
 
 .btn-carcraft-outline {
-  background: rgba(10, 17, 32, 0.6);
-  color: #ffffff !important;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(19, 19, 23, 0.72);
+  color: #FAF7F0 !important;
+  border: 1px solid rgba(250, 247, 240, 0.22);
   font-weight: 600;
   border-radius: 8px;
   padding: 10px 20px;
-  transition: all 0.2s ease;
+  transition: all 0.22s ease;
 }
 
 .btn-carcraft-outline:hover {
-  background: rgba(0, 102, 255, 0.12);
-  border-color: #38bdf8;
-  color: #ffffff !important;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+  background: rgba(245, 176, 65, 0.14);
+  border-color: #F5B041;
+  color: #FAF7F0 !important;
+  box-shadow: 0 0 18px rgba(245, 176, 65, 0.18);
 }
 
 .carcraft-blue-glow,
 .carcraft-red-glow {
-  box-shadow: 0 0 25px rgba(0, 102, 255, 0.25);
+  box-shadow: 0 0 25px rgba(245, 176, 65, 0.22);
 }
 
-/* Tastefully positioned showroom CarCraft emblem covering any watermark */
+/* Tastefully positioned showroom CarCraft emblem */
 .carcraft-showroom-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, rgba(10, 17, 32, 0.92) 0%, rgba(3, 7, 18, 0.96) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 102, 255, 0.25);
+  background: rgba(11, 11, 13, 0.88);
+  border: 1px solid rgba(245, 176, 65, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
   padding: 8px 18px;
   border-radius: 8px;
-  color: #ffffff;
+  color: #FAF7F0;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;

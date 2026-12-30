@@ -3,8 +3,18 @@
  * High-definition, authentic automotive imagery matching Black/Dark Navy/Electric Blue theme.
  */
 
-import { vehicleCatalog, getAccurateVehicleImage } from './vehicleCatalogData';
-export { vehicleCatalog, getAccurateVehicleImage };
+import {
+  vehicleCatalog,
+  getAccurateVehicleImage,
+  FALLBACK_VEHICLE_IMAGE,
+  handleVehicleImageError,
+} from './vehicleCatalogData';
+export {
+  vehicleCatalog,
+  getAccurateVehicleImage,
+  FALLBACK_VEHICLE_IMAGE,
+  handleVehicleImageError,
+};
 
 export const categoryImages = {
   suv: '/images/vehicles/fortuner/front.jpg',
@@ -70,7 +80,15 @@ export const showroomImages = {
   flagshipFloor: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=1200&q=80',
   serviceBay: '/images/services/periodic_maintenance.jpg',
   lounge: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80',
+  fallback: '/images/vehicles/bmw_3/front.jpg',
 };
+
+export function handleStaticImageError(event, fallbackSrc) {
+  const img = event.currentTarget;
+  if (!img || img.dataset.fallbackApplied === 'true') return;
+  img.dataset.fallbackApplied = 'true';
+  img.src = fallbackSrc;
+}
 
 export function getServiceImage(serviceOrName) {
   if (!serviceOrName) return serviceImages.default;

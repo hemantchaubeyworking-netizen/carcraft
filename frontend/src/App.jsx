@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SHMWaveBand from './components/SHMWaveBand';
 import ProtectedRoute from './components/ProtectedRoute';
 import SplashCursor from './components/SplashCursor';
 
@@ -23,7 +24,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#090a0d' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#0B0B0D' }}>
           <SplashCursor />
           <Navbar />
           <main style={{ flex: 1 }}>
@@ -81,6 +82,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <SHMWaveBand />
           <Footer />
         </div>
       </BrowserRouter>

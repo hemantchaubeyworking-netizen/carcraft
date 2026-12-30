@@ -34,19 +34,18 @@ export default function AboutPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: '#090a0d', color: '#f3f4f6', minHeight: '100vh', padding: '50px 24px 80px' }}>
+    <div style={{ backgroundColor: '#0B0B0D', color: '#FAF7F0', minHeight: '100vh', padding: '54px 24px 80px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Hero Banner */}
         <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 60px' }}>
-          <div style={{ color: '#38bdf8', fontSize: '13px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '10px' }}>
+          <div className="editorial-kicker" style={{ marginBottom: '12px' }}>
             About CarCraft Automotive
           </div>
-          <h1 style={{ fontSize: '42px', fontWeight: '900', color: '#ffffff', marginBottom: '18px' }}>
-            Redefining Automobile Ownership In India
+          <h1 style={{ fontSize: 'clamp(34px, 4.5vw, 48px)', fontWeight: '800', color: '#FAF7F0', marginBottom: '18px', letterSpacing: '-0.6px' }}>
+            Redefining Automobile Ownership in <span className="editorial-serif" style={{ color: '#F5B041', fontSize: '1.16em' }}>India</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '16px', lineHeight: 1.7 }}>
-            CarCraft was founded with a singular conviction: buying and servicing a vehicle in India 
-            should be transparent, dignified, and powered by precision digital engineering.
+          <p style={{ color: '#B8B2A6', fontSize: '16px', lineHeight: 1.7 }}>
+            CarCraft was founded with a singular conviction: buying and servicing a vehicle across <em className="editorial-serif" style={{ color: '#FAF7F0', fontSize: '19px' }}>Bharat</em> should be transparent, dignified, and powered by precision digital engineering.
           </p>
         </div>
 
