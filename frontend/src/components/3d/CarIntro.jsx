@@ -158,7 +158,7 @@ function CarIntro({ onComplete }) {
         </div>
       )}
 
-      {/* Video Element with Targeted Showroom Lighting Filter */}
+      {/* Video Element (Natural, Unaltered Colors) */}
       <div
         style={{
           position: "relative",
@@ -180,16 +180,13 @@ function CarIntro({ onComplete }) {
           playsInline
           preload="auto"
           onEnded={handleVideoEnded}
-          className="carcraft-video-graded"
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "contain",
+            objectFit: "cover",
+            display: "block",
           }}
         />
-
-        {/* Clean Vignette (No blanket red wash across the whole screen) */}
-        <div className="carcraft-hero-vignette" />
       </div>
     </div>
   );

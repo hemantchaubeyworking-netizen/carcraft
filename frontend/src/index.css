@@ -126,21 +126,6 @@ a {
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
 }
 
-/* Targeted Automotive Showroom Lighting: Converts green illumination to red while keeping car paint and environment authentic */
-.carcraft-video-graded {
-  filter: url('#carcraft-showroom-lighting') contrast(1.05) brightness(1.02);
-  object-fit: cover;
-}
-
-/* Clean, modern dealership vignette (removes full-page red overlay) */
-.carcraft-hero-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(3, 7, 18, 0.1) 0%, rgba(3, 7, 18, 0.55) 75%, rgba(3, 7, 18, 0.95) 100%),
-              linear-gradient(180deg, rgba(3, 7, 18, 0.3) 0%, transparent 40%, rgba(3, 7, 18, 0.95) 100%);
-}
-
 .carcraft-blue-glow,
 .carcraft-red-glow {
   box-shadow: 0 0 25px rgba(0, 102, 255, 0.25);

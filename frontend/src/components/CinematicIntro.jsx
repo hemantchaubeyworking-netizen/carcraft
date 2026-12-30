@@ -107,7 +107,7 @@ export default function CinematicIntro({ onComplete }) {
       }}
     >
       {/* ============================================================
-          CINEMATIC VIDEO BACKGROUND WITH AUTOMOTIVE COLOR GRADING
+          CINEMATIC VIDEO BACKGROUND (NATURAL, UNALTERED COLORS)
           ============================================================ */}
       <div
         style={{
@@ -133,50 +133,8 @@ export default function CinematicIntro({ onComplete }) {
             height: "100%",
             objectFit: "cover",
             display: "block",
-            /* Color Grading: Enhances deep navy & metallic gloss, controls pitch black, adds cool temperature */
-            filter: "contrast(1.15) brightness(1.06) saturate(1.18) hue-rotate(-4deg)",
-            transform: phase === "transitioning" ? "scale(1.06)" : "scale(1.005)",
-            transition: "transform 1.2s ease-out, filter 1s ease",
-          }}
-        />
-
-        {/* Automotive Color Grading Lens Overlay: Electric Blue & Cyan Highlights */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            background:
-              "radial-gradient(circle at 50% 45%, rgba(0, 212, 255, 0.08) 0%, rgba(2, 132, 199, 0.12) 40%, rgba(6, 11, 22, 0.65) 100%)",
-            mixBlendMode: "screen",
-          }}
-        />
-
-        {/* Subtle Horizontal Anamorphic Blue Flare Streak */}
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: 0,
-            right: 0,
-            height: "1px",
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.15) 30%, rgba(255, 255, 255, 0.4) 50%, rgba(0, 212, 255, 0.15) 70%, transparent 100%)",
-            boxShadow: "0 0 16px 2px rgba(0, 212, 255, 0.3)",
-            opacity: phase === "video" ? 0.35 : 0.8,
-            pointerEvents: "none",
-            transform: "translateY(-50%)",
-            transition: "opacity 1.5s ease",
-          }}
-        />
-
-        {/* Vignette border to focus attention on vehicle */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            boxShadow: "inset 0 0 120px rgba(6, 11, 22, 0.85)",
+            transform: phase === "transitioning" ? "scale(1.06)" : "scale(1)",
+            transition: "transform 1.2s ease-out",
           }}
         />
       </div>

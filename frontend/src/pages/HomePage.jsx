@@ -127,7 +127,7 @@ export default function HomePage() {
       </div>
 
       {/* =================================================================== */}
-      {/* HERO SECTION WITH REAL-TIME COLOR GRADED AUTOMOTIVE SHOWROOM VIDEO  */}
+      {/* HERO SECTION WITH AUTOMOTIVE SHOWROOM VIDEO                         */}
       {/* =================================================================== */}
       <section style={{
         position: 'relative',
@@ -139,7 +139,7 @@ export default function HomePage() {
         borderBottom: '1px solid rgba(56, 189, 248, 0.12)',
         backgroundColor: '#02040a',
       }}>
-        {/* Background Video with Targeted Green-to-Red Lighting Filter */}
+        {/* Background Video (Natural, Unaltered Colors) */}
         <div style={{
           position: 'absolute',
           inset: 0,
@@ -154,17 +154,13 @@ export default function HomePage() {
             muted={isMuted}
             playsInline
             preload="auto"
-            className="carcraft-video-graded"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              transform: 'scale(1.01)',
+              display: 'block',
             }}
           />
-
-          {/* Clean Dealership Vignette - No blanket red overlay */}
-          <div className="carcraft-hero-vignette" />
 
           {/* Architectural CarCraft Logo Badge Concealing Watermark Region */}
           <div style={{

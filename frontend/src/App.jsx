@@ -24,20 +24,6 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#090a0d' }}>
-          {/* Global SVG Color Grading Matrix to eliminate green lighting and cast automotive red/black */}
-          <svg style={{ position: 'absolute', width: 0, height: 0, pointerEvents: 'none' }} aria-hidden="true">
-            <filter id="carcraft-red-grade" colorInterpolationFilters="sRGB">
-              <feColorMatrix
-                type="matrix"
-                values="
-                  1.15  0.85  0.05  0  0
-                  0.02  0.08  0.02  0  0
-                  0.05  0.10  0.65  0  0
-                  0     0     0     1  0
-                "
-              />
-            </filter>
-          </svg>
           <SplashCursor />
           <Navbar />
           <main style={{ flex: 1 }}>
