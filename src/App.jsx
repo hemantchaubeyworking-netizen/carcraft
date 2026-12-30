@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import SplashCursor from './components/SplashCursor';
 
 import HomePage from './pages/HomePage';
 import VehiclesPage from './pages/VehiclesPage';
@@ -37,6 +38,7 @@ function App() {
               />
             </filter>
           </svg>
+          <SplashCursor />
           <Navbar />
           <main style={{ flex: 1 }}>
             <Routes>
